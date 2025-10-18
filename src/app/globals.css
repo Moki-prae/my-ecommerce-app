@@ -1,0 +1,176 @@
+/* src/app/globals.css */
+
+/* ... Tailwind Directives และ Global Styles อื่นๆ ... */
+
+/* ---------------------------------------------------- */
+/* CUSTOM CART STYLES: จัดตำแหน่ง Cart Header */
+/* ---------------------------------------------------- */
+
+header.shopping {
+    
+    grid-template-columns: 1fr 50px; 
+    
+    /* คงค่าเดิม */
+    position: relative; 
+    margin-top: 50px;
+    display: grid;
+    /* แบ่งพื้นที่: 1fr สำหรับ H1 / 50px สำหรับ Icon Wrapper */
+    grid-template-columns: 1fr 50px;
+    align-items: center; 
+    
+    /* 🛑 ลบ text-align: right; ออก เพราะเราจะให้ H1 อยู่กลาง */
+    /* text-align: right; */ 
+}
+
+/* 📌 NEW: Style สำหรับ H1 โดยเฉพาะ (เพื่อเว้นวรรค) */
+header.shopping h1 {
+    /* ใช้ justify-self: center; เพื่อจัดตำแหน่ง h1 ให้อยู่กึ่งกลางของ Grid Column */
+    justify-self: center; 
+    
+    /* 1. *สำคัญ*: เพิ่ม Margin/Padding ด้านซ้ายเพื่อชดเชย Icon ที่อยู่ด้านขวา */
+    /* ถ้า Icon มีความกว้าง 50px เราจะชดเชยด้วย Margin/Padding 50px */
+    padding-left: 50px; 
+    
+    /* 2. *สำคัญ*: ใช้ text-align: left; เพื่อให้ข้อความ "Your Shopping Cart" ชิดซ้ายในพื้นที่ของมันเอง */
+    text-align: left; 
+    
+    /* ปรับขนาดฟอนต์ถ้าต้องการให้ตรงกับภาพ */
+    font-size: 1.5rem; /* 24px */
+    font-weight: bold;
+}
+
+/* 📌 NEW: Wrapper สำหรับ Icon และ Badge */
+header.shopping .shopping-icon-wrapper {
+    /* ... โค้ดเดิม (position: relative, width: 50px) ... */
+    position: relative; 
+    width: 50px; 
+    height: 50px;
+    /* *สำคัญ*: จัด Wrapper ให้อยู่ชิดขวาใน Grid Column ของมัน (Column ที่ 2) */
+    justify-self: end; 
+}
+
+/* Style สำหรับ Icon รูปภาพ (img) */
+header.shopping .cart-icon {
+    /* ทำให้รูป Icon อยู่กึ่งกลาง Wrapper */
+    width: 40px;
+    height: 40px; 
+    position: absolute; 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Style สำหรับ Badge ตัวเลข (span) */
+header.shopping .shopping-span {
+    background-color: red;
+    border-radius: 50%;
+    
+    /* Display และ Alignment */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 10px; 
+    font-weight: bold;
+    width: 18px; 
+    height: 18px;
+    padding: 2px;
+    
+    /* 2. *สำคัญ*: Positioning ให้ลอยเหนือ Icon */
+    position: absolute;
+    top: 0; /* ชิดขอบบนของ Wrapper */
+    right: 0; /* ชิดขอบขวาของ Wrapper */
+    
+    /* 3. เลื่อน Badge ออกมาด้านนอกเล็กน้อย (คร่อมมุมขวาบนของ Icon) */
+    transform: translate(30%, -30%); 
+}
+/* ... โค้ด cart-icon และ shopping-span อื่นๆ ... */
+
+.list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 20px;
+    row-gap: 20px;
+    margin-top: 50px;
+}
+
+.card {
+    position: fixed;
+    top: 0; 
+    left: 100%;
+    width: 500px;
+    background-color: #394058;  /*ใส่สีcartตารงนี้้้้้้้้้้*/
+    height: 100vh;
+    transition: 0.5s;
+    z-index: 1000;
+}
+.card h1{
+  color: #e8bc0e;
+  font-weight: 100;
+  margin: 0;
+  padding: 0 20px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+}
+
+/*บริเวณสีเหลืองงงงงงง่่่่่่ข้างล่างตรงclose*/
+.card .checkOut{
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); 
+}
+
+.card .checkOut div{
+  background-color:#e8bc0e;
+  width: 100%;
+  height: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.card .checkOut div:nth-child(2){
+  background-color: #1c1f25;
+  color: #fff;
+}
+
+.active .card{
+  left: calc(100% - 500px);
+}
+
+.active .container{
+  transform: translateX(-200px)
+}
+
+
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
